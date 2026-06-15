@@ -1,1 +1,588 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Coffebara · кавовий дзен</title>
+  <!-- Підключення шрифтів для легкої, сучасної атмосфери -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fdfaf7;
+      color: #3b3a37;
+      line-height: 1.5;
+      transition: background-color 0.2s ease;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- header & language switch ----- */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 1px;
+      color: #4a3b32;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      background: #f1ede8;
+      border-radius: 40px;
+      padding: 4px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #5e554c;
+      transition: all 0.25s;
+      letter-spacing: 0.4px;
+      background: transparent;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: #3b2e24;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      font-weight: 700;
+    }
+
+    /* ----- hero ----- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      padding: 30px 0 50px;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .hero-text {
+      flex: 1 1 400px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: #392e25;
+      font-weight: 700;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #5f5349;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: #4a3b32;
+      color: white;
+      border: 1px solid #4a3b32;
+    }
+
+    .btn-primary:hover {
+      background: #352b24;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #4a3b32;
+      border: 1px solid #4a3b32;
+    }
+
+    .btn-outline:hover {
+      background: #4a3b32;
+      color: white;
+    }
+
+    .hero-image {
+      flex: 1 1 400px;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.05);
+      max-height: 480px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 4/3;
+    }
+
+    /* ----- sections general ----- */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      margin-bottom: 18px;
+      color: #392e25;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      font-size: 1.15rem;
+      color: #5f5349;
+      margin-bottom: 45px;
+    }
+
+    /* about us grid */
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 1 1 300px;
+    }
+
+    .about-text p {
+      font-size: 1.15rem;
+      color: #4b4139;
+      margin-bottom: 20px;
+    }
+
+    .about-gallery {
+      flex: 1 1 500px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .about-gallery img {
+      border-radius: 24px;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      width: 100%;
+      transition: transform 0.3s ease;
+    }
+
+    .about-gallery img:hover {
+      transform: scale(1.02);
+    }
+
+    /* menu cards */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 25px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.03);
+      transition: 0.2s;
+    }
+
+    .menu-card:hover {
+      box-shadow: 0 20px 35px rgba(0,0,0,0.06);
+    }
+
+    .menu-card img {
+      border-radius: 20px;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+
+    .menu-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .menu-card p {
+      color: #5f5349;
+    }
+
+    /* craftsmanship */
+    .craft-block {
+      background: #f5f1ec;
+      border-radius: 40px;
+      padding: 50px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .craft-text {
+      flex: 1 1 300px;
+    }
+
+    .craft-text p {
+      font-size: 1.2rem;
+    }
+
+    /* takeaway */
+    .takeaway-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .takeaway-img {
+      flex: 1 1 280px;
+      border-radius: 35px;
+      overflow: hidden;
+    }
+
+    .takeaway-img img {
+      border-radius: 35px;
+      aspect-ratio: 1/1.1;
+    }
+
+    .takeaway-text {
+      flex: 1 1 300px;
+    }
+
+    /* footer */
+    .contact-section {
+      background: #f5f1ec;
+      border-radius: 40px 40px 0 0;
+      padding: 60px 0 40px;
+      margin-top: 20px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 35px;
+      margin: 30px 0 25px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+    }
+
+    .footer-note {
+      border-top: 1px solid rgba(0,0,0,0.08);
+      margin-top: 30px;
+      padding-top: 22px;
+      text-align: center;
+      color: #5f5349;
+    }
+
+    /* language hidden */
+    .lang {
+      display: none;
+    }
+
+    .lang.active {
+      display: block;
+    }
+
+    /* inline elements need span for switching */
+    .lang-span {
+      display: none;
+    }
+    .lang-span.active {
+      display: inline;
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .btn-group {
+        flex-direction: column;
+      }
+      .craft-block {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header з логотипом та перемикачем мов -->
+    <header class="site-header">
+      <div class="logo">🌿 Coffebara</div>
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn active" data-lang="uk">🇺🇦 УКР</button>
+        <button class="lang-btn" data-lang="en">🇬🇧 ENG</button>
+      </div>
+    </header>
+  </div>
+
+  <!-- 1. Hero Section -->
+  <section class="hero container">
+    <div class="hero-text">
+      <!-- Українська версія -->
+      <div class="lang uk active">
+        <h1>Злови свій кавовий дзен у Coffebara.</h1>
+        <p>Почни ранок з ідеальної 100% арабіки свіжого обсмажування та ніжних десертів. Зупини міський шум, видихни та насолодися моментом у найзатишнішій кав’ярні твого міста.</p>
+        <div class="btn-group">
+          <a href="#" class="btn btn-primary">Замовити каву з собою</a>
+          <a href="#" class="btn btn-outline">Дивитися меню</a>
+        </div>
+      </div>
+      <!-- English version -->
+      <div class="lang en">
+        <h1>Catch your coffee zen at Coffebara.</h1>
+        <p>Start your morning with perfect, freshly roasted 100% Arabica and delicious pastries. Pause the city noise, take a breath, and enjoy the moment in the coziest coffee shop in town.</p>
+        <div class="btn-group">
+          <a href="#" class="btn btn-primary">Order Takeaway</a>
+          <a href="#" class="btn btn-outline">View Menu</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <!-- Головне фото IMG_2802.jpeg -->
+      <img src="IMG_2802.jpeg" alt="Coffebara atmosphere">
+    </div>
+  </section>
+
+  <!-- 2. Блок «Про нас» -->
+  <section class="container">
+    <div class="lang uk active">
+      <h2 class="section-title">Чому Coffebara — це твоє ідеальне місце?</h2>
+    </div>
+    <div class="lang en">
+      <h2 class="section-title">Why Coffebara is your perfect escape</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="lang uk active">
+          <p>Капібари — наймиролюбніші істоти у світі, які досконало володіють мистецтвом чилу. Саме цю філософію абсолютного спокою ми перенесли в нашу кав'ярню.</p>
+          <p>Ми створили простір, де немає місця дедлайнам і метушні. Сюди приходять, щоб побути наодинці з думками, почитати улюблену книгу, комфортно попрацювати за ноутбуком або розділити теплу розмову з друзями під аромат найкращої кави.</p>
+        </div>
+        <div class="lang en">
+          <p>Capybaras are the most peaceful creatures on earth, and they completely master the art of relaxation. We brought this exact philosophy of pure chill into our coffee shop.</p>
+          <p>We designed a space where deadlines and stress don't exist. Come here to enjoy your thoughts, read a book, focus on your laptop work, or share a warm conversation with friends over the finest cup of coffee.</p>
+        </div>
+      </div>
+      <div class="about-gallery">
+        <img src="lucid-origin_professional_photo_of_A_close-up_high-quality_photo_of_a_hot_cappuccino_with_per-0.jpg" alt="Cappuccino">
+        <img src="lucid-origin_professional_photo_of_An_aesthetic_close-up_shot_of_a_vintage_vinyl_record_playe-0.jpg" alt="Vinyl player">
+        <img src="lucid-origin_professional_photo_of_Cozy_coffee_shop_interior_warm_morning_sunlight_streaming_-0.jpg" alt="Cozy interior">
+        <img src="lucid-origin_professional_photo_of_Cozy_coffee_shop_interior_warm_morning_sunlight_streaming_-0 2.jpg" alt="Sunlight coffee shop">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Меню -->
+  <section class="container">
+    <div class="lang uk active">
+      <h2 class="section-title">Хіти меню, які закохують з першого ковтка</h2>
+      <p class="section-sub">Наші бестселери, створені для вашого гарного настрою та бадьорості.</p>
+    </div>
+    <div class="lang en">
+      <h2 class="section-title">Menu hits you’ll fall in love with</h2>
+      <p class="section-sub">Our ultimate bestsellers crafted to elevate your mood and energy.</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="lucid-origin_professional_photo_of_A_classic_espresso_in_a_small_ceramic_cup_on_a_clean_minim-0.jpg" alt="Capi-Zen Cappuccino">
+        <h3><span class="lang-span uk active">Капучино «Капі-дзен»</span><span class="lang-span en">"Capi-Zen" Cappuccino</span></h3>
+        <p><span class="lang-span uk active">Еталонний баланс насиченого еспресо та густої, шовковистої молочної пінки.</span><span class="lang-span en">The gold standard balance of rich espresso and thick, velvety microfoam.</span></p>
+      </div>
+      <div class="menu-card">
+        <img src="lucid-origin_professional_photo_of_An_iced_bumble_coffee_with_distinct_layers_of_espresso_and-0.jpg" alt="Bumble-Coffebara">
+        <h3><span class="lang-span uk active">Бамбл-Coffebara</span><span class="lang-span en">Bumble-Coffebara</span></h3>
+        <p><span class="lang-span uk active">Яскравий, освіжаючий мікс подвійного еспресо, натурального апельсинового соку та фірмового карамельного сиропу.</span><span class="lang-span en">A vibrant, refreshing layered drink with double espresso, natural orange juice, and our signature caramel syrup.</span></p>
+      </div>
+      <div class="menu-card">
+        <img src="lucid-origin_professional_photo_of_A_slice_of_classic_New_York_cheesecake_on_a_minimalist_cer-0.jpg" alt="Signature Cheesecake">
+        <h3><span class="lang-span uk active">Ніжний чізкейк</span><span class="lang-span en">Signature Cheesecake</span></h3>
+        <p><span class="lang-span uk active">Легендарний десерт із невагомою текстурою крем-сиру на хрусткій пісочній основі, що тане в роті.</span><span class="lang-span en">A legendary dessert featuring a melt-in-your-mouth cream cheese texture on a crispy, buttery crust.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Наша якість -->
+  <section class="container">
+    <div class="craft-block">
+      <div class="craft-text">
+        <div class="lang uk active">
+          <h2 class="section-title">Секрет ідеального смаку в кожній чашці</h2>
+          <p>Ми безкомпромісні, коли мова йде про якість. Для Coffebara ми відбираємо зерна виключно класу Specialty від перевірених фермерів та обсмажуємо їх невеликими партіями, щоб зберегти весь багатство аромату. Професійне обладнання, чіткий контроль помелу, правильна екстракція та магія рук наших бариста гарантують: ваша кава завжди буде бездоганною.</p>
+        </div>
+        <div class="lang en">
+          <h2 class="section-title">The secret of perfection in every single cup</h2>
+          <p>We never compromise on quality. For Coffebara, we select only Specialty-grade beans from trusted farmers, roasting them in small batches to lock in the ultimate flavor. With professional equipment, precise grind control, perfect extraction, and the expert hands of our baristas, we guarantee your coffee is flawless every time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Кава з собою -->
+  <section class="container">
+    <div class="takeaway-flex">
+      <div class="takeaway-img">
+        <img src="lucid-origin_professional_photo_of_A_first-person_view_of_a_hand_holding_a_minimalist_blank_p-0.jpg" alt="Takeaway coffee cup">
+      </div>
+      <div class="takeaway-text">
+        <div class="lang uk active">
+          <h2 class="section-title">Забирай свій капібара-чил із собою</h2>
+          <p>Живеш у шаленому темпі та цінуєш кожну хвилину? Наші зручні екологічні стаканчики збережуть ваш напій гарячим, а день — продуктивним. Не втрачай час у чергах: роби швидке передзамовлення прямо на сайті, а ми приготуємо твою улюблену каву точно до твого приходу.</p>
+          <a href="#" class="btn btn-primary" style="margin-top:20px;">Зробити передзамовлення за 1 хвилину</a>
+        </div>
+        <div class="lang en">
+          <h2 class="section-title">Take the capybara chill on the go</h2>
+          <p>Living at a fast pace and valuing every minute? Our convenient, eco-friendly cups will keep your drink perfectly hot and your day highly productive. Skip the lines entirely: place a quick pre-order directly through the website, and we will have your favorite coffee freshly brewed right as you arrive.</p>
+          <a href="#" class="btn btn-primary" style="margin-top:20px;">Pre-order in 1 minute</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Контакти та підвал -->
+  <div class="contact-section">
+    <div class="container">
+      <div class="lang uk active">
+        <h2 class="section-title">Чекаємо на твою каву-терапію</h2>
+      </div>
+      <div class="lang en">
+        <h2 class="section-title">Drop by for your daily coffee therapy</h2>
+      </div>
+
+      <div class="contact-details">
+        <div class="contact-item">
+          <span>📍</span>
+          <span><span class="lang-span uk active">вул. Затишна, 12 (08:00–21:00)</span><span class="lang-span en">12 Cozy Street (08:00–09:00 PM)</span></span>
+        </div>
+        <div class="contact-item">
+          <span>📞</span>
+          <span>+38 (0xx) xxx-xx-xx</span>
+        </div>
+        <div class="contact-item">
+          <span>📱</span>
+          <span>@coffebara_cafe</span>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <span class="lang-span uk active">© 2026 Coffebara. Усі права захищені. Твій особистий простір для спокою та дзену.</span>
+        <span class="lang-span en">© 2026 Coffebara. All rights reserved. Your personal space for peace and zen.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Скрипт перемикання мов -->
+  <script>
+    (function() {
+      const langButtons = document.querySelectorAll('.lang-btn');
+      const ukElements = document.querySelectorAll('.lang.uk, .lang-span.uk');
+      const enElements = document.querySelectorAll('.lang.en, .lang-span.en');
+
+      function setLanguage(lang) {
+        // Оновлюємо активний клас кнопок
+        langButtons.forEach(btn => {
+          const btnLang = btn.getAttribute('data-lang');
+          if (btnLang === lang) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+
+        // Перемикаємо всі блоки lang
+        document.querySelectorAll('.lang').forEach(el => {
+          if (el.classList.contains(lang)) {
+            el.classList.add('active');
+          } else {
+            el.classList.remove('active');
+          }
+        });
+
+        // Перемикаємо всі span з lang-span
+        document.querySelectorAll('.lang-span').forEach(span => {
+          if (span.classList.contains(lang)) {
+            span.classList.add('active');
+          } else {
+            span.classList.remove('active');
+          }
+        });
+
+        // Оновлюємо lang атрибут html
+        document.documentElement.lang = lang;
+      }
+
+      langButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          const lang = this.getAttribute('data-lang');
+          if (lang) setLanguage(lang);
+        });
+      });
+
+      // Ініціалізація: українська активна за замовчуванням
+      setLanguage('uk');
+    })();
+  </script>
+</body>
+</html>
